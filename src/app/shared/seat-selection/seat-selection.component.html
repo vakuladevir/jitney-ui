@@ -1,0 +1,58 @@
+<div class="seat-selection">
+  <!-- Display separate grid for each section -->
+  <div *ngIf="sections.length === 0" class="seats-bus-grid">
+    <div *ngFor="let seat of seats" 
+         class="seat" 
+         [ngClass]="[seat.status, 'category-' + (seat.category || ''), 'type-' + (seat.type || '')]" 
+         [style.grid-row]="seat.row + 1"
+         [style.grid-column]="seat.col + 1"
+         (click)="toggleSeat(seat)" 
+         [title]="seat.typeLabel || seat.code">
+      
+      <!-- Driver seat: show steering icon -->
+      <div *ngIf="seat.status === 'driver'" class="driver-icon">
+        🚗
+      </div>
+
+      <!-- Empty seat: show nothing (just empty space) -->
+      <div *ngIf="seat.status === 'empty'" class="empty-seat"></div>
+
+      <!-- Regular selectable seats -->
+      <div *ngIf="seat.status !== 'driver' && seat.status !== 'empty'" class="seat-content">
+        <div class="seat-no">{{ seat.seatNo }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Multiple sections (e.g., Lower and Upper berths) -->
+  <div *ngFor="let section of sections" class="section-container mb-4">
+    <h6 class="section-label" *ngIf="sections.length > 1">{{ getSectionLabel(section) }}</h6>
+    <div class="seats-bus-grid">
+      <div *ngFor="let seat of getSeatsBySection(section)" 
+           class="seat" 
+           [ngClass]="[seat.status, 'category-' + (seat.category || ''), 'type-' + (seat.type || '')]" 
+           [style.grid-row]="seat.row + 1"
+           [style.grid-column]="seat.col + 1"
+           (click)="toggleSeat(seat)" 
+           [title]="seat.typeLabel || seat.code">
+        
+        <!-- Driver seat: show steering icon -->
+        <div *ngIf="seat.status === 'driver'" class="driver-icon">
+          🚗
+        </div>
+
+        <!-- Empty seat: show nothing (just empty space) -->
+        <div *ngIf="seat.status === 'empty'" class="empty-seat"></div>
+
+        <!-- Regular selectable seats -->
+        <div *ngIf="seat.status !== 'driver' && seat.status !== 'empty'" class="seat-content">
+          <div class="seat-no">{{ seat.seatNo }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="selected-summary mt-3">
+    <small>Selected seats: <strong>{{ selectedSeats.join(', ') || 'None' }}</strong></small>
+  </div>
+</div>

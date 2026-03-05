@@ -1,0 +1,219 @@
+/* Global Styles - Jitney Bus Booking App */
+
+// Color Palette inspired by Jitney Logo
+:root {
+  --jitney-green: #2ECC40;
+  --jitney-green-dark: #228B22;
+  --jitney-green-light: #90EE90;
+  --jitney-orange: #FF851B;
+  --jitney-orange-dark: #FF6600;
+  --jitney-orange-light: #FFB347;
+  --jitney-white: #FFFFFF;
+  --jitney-gray-light: #F8F9FA;
+  --jitney-gray: #6C757D;
+  --jitney-gray-dark: #495057;
+  --jitney-black: #212529;
+  --jitney-shadow: rgba(46, 204, 64, 0.15);
+  --jitney-shadow-dark: rgba(0, 0, 0, 0.1);
+}
+
+// Global Reset and Base Styles
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--jitney-gray-light);
+  color: var(--jitney-black);
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+// Typography
+h1, h2, h3, h4, h5, h6 {
+  color: var(--jitney-green-dark);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.75rem; }
+h4 { font-size: 1.5rem; }
+h5 { font-size: 1.25rem; }
+h6 { font-size: 1rem; }
+
+// Utility Classes
+.text-jitney-green { color: var(--jitney-green) !important; }
+.text-jitney-orange { color: var(--jitney-orange) !important; }
+.bg-jitney-green { background-color: var(--jitney-green) !important; }
+.bg-jitney-orange { background-color: var(--jitney-orange) !important; }
+
+// Button Styles
+.btn-jitney-primary {
+  background: linear-gradient(135deg, var(--jitney-green), var(--jitney-green-dark));
+  border: none;
+  color: white;
+  font-weight: 500;
+  padding: 0.75rem 1.5rem;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px var(--jitney-shadow);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--jitney-shadow);
+    background: linear-gradient(135deg, var(--jitney-green-dark), var(--jitney-green));
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.btn-jitney-secondary {
+  background: linear-gradient(135deg, var(--jitney-orange), var(--jitney-orange-dark));
+  border: none;
+  color: white;
+  font-weight: 500;
+  padding: 0.75rem 1.5rem;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 133, 27, 0.3);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 133, 27, 0.4);
+    background: linear-gradient(135deg, var(--jitney-orange-dark), var(--jitney-orange));
+  }
+}
+
+.btn-jitney-outline {
+  background: transparent;
+  border: 2px solid var(--jitney-green);
+  color: var(--jitney-green);
+  font-weight: 500;
+  padding: 0.75rem 1.5rem;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: var(--jitney-green);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--jitney-shadow);
+  }
+}
+
+// Card Styles
+.jitney-card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px var(--jitney-shadow-dark);
+  border: none;
+  overflow: hidden;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px var(--jitney-shadow-dark);
+  }
+}
+
+// Form Styles
+.form-control {
+  border: 2px solid #E9ECEF;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  transition: all 0.3s ease;
+
+  &:focus {
+    border-color: var(--jitney-green);
+    box-shadow: 0 0 0 0.2rem var(--jitney-shadow);
+  }
+}
+
+.form-label {
+  color: var(--jitney-gray-dark);
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+// Animation Classes
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+// Responsive Grid
+.container-jitney {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+// Loading Spinner
+.spinner-jitney {
+  border: 3px solid var(--jitney-gray-light);
+  border-top: 3px solid var(--jitney-green);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+// Mobile Responsive
+@media (max-width: 768px) {
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.75rem; }
+  h3 { font-size: 1.5rem; }
+  
+  .btn-jitney-primary,
+  .btn-jitney-secondary,
+  .btn-jitney-outline {
+    padding: 0.625rem 1.25rem;
+    font-size: 0.9rem;
+  }
+}
+
+// Custom Scrollbar
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--jitney-gray-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--jitney-green);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--jitney-green-dark);
+}
+
+// Import Bootstrap CSS
+@import 'bootstrap/scss/bootstrap';
+
+// Import Bootstrap Icons
+@import 'bootstrap-icons/font/bootstrap-icons.css';

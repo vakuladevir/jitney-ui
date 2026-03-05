@@ -1,0 +1,409 @@
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="container-jitney">
+    <div class="row align-items-center min-vh-100">
+      <div class="col-lg-6">
+        <div class="hero-content fade-in-up">
+          <h1 class="hero-title">
+            Travel Smart with 
+            <span class="text-jitney-green">Jitney</span> 
+            <span class="text-jitney-orange">Bus</span>
+          </h1>
+          <p class="hero-subtitle">
+            Experience comfortable, reliable, and affordable bus transportation. 
+            Book your journey in just a few clicks and travel with confidence.
+          </p>
+          <div class="hero-features">
+            <div class="feature-item">
+              <i class="bi bi-shield-check-fill"></i>
+              <span>Safe & Secure</span>
+            </div>
+            <div class="feature-item">
+              <i class="bi bi-clock-fill"></i>
+              <span>On-Time Service</span>
+            </div>
+            <div class="feature-item">
+              <i class="bi bi-currency-dollar"></i>
+              <span>Best Prices</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-lg-6">
+        <div class="booking-card jitney-card fade-in-up">
+          <div class="card-header">
+            <h3><i class="bi bi-search me-2"></i>Find Your Bus</h3>
+            <p>Search and book your perfect journey</p>
+          </div>
+          
+          <form class="booking-form" [formGroup]="searchForm" (ngSubmit)="onSearch()">
+            <!-- Trip Type -->
+            <div class="trip-type-selector mb-4">
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" id="oneWay" value="oneWay" formControlName="tripType">
+                <label class="form-check-label" for="oneWay">One Way</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" id="roundTrip" value="roundTrip" formControlName="tripType">
+                <label class="form-check-label" for="roundTrip">Round Trip</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" id="bulkTrip" value="bulkTrip" formControlName="tripType">
+                <label class="form-check-label" for="bulkTrip">Bulk Trip</label>
+              </div>
+            </div>
+            
+            <!-- Location Fields with Swap Button -->
+            <div class="location-fields-container">
+              <div class="row align-items-end">
+                <div class="col-md-5 mb-3">
+                  <label class="form-label">From</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-geo-alt-fill text-jitney-green"></i></span>
+                    <select class="form-select" formControlName="fromLocation" [disabled]="isLoadingData">
+                      <option value="">{{ isLoadingData ? 'Loading locations...' : 'Select departure city' }}</option>
+                      <option *ngFor="let routeDetail of fromRouteDetails" [value]="routeDetail.routeLocation">
+                        {{ routeDetail.routeLocation }}
+                      </option>
+                    </select>
+                  </div>
+                </div>
+                
+                <!-- Swap Button in the middle -->
+                <div class="col-md-2 mb-3 text-center">
+                  <button type="button" class="btn swap-btn" (click)="swapLocations()" title="Swap locations">
+                    <i class="bi bi-arrow-left-right"></i>
+                  </button>
+                </div>
+                
+                <div class="col-md-5 mb-3">
+                  <label class="form-label">To</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-geo-alt text-jitney-orange"></i></span>
+                    <select class="form-select" formControlName="toLocation" [disabled]="isLoadingData">
+                      <option value="">{{ isLoadingData ? 'Loading locations...' : 'Select destination city' }}</option>
+                      <option *ngFor="let routeDetail of toRouteDetails" [value]="routeDetail.routeLocation">
+                        {{ routeDetail.routeLocation }}
+                      </option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Date Fields -->
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Departure Date</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-calendar-fill text-jitney-green"></i></span>
+                  <input 
+                    type="date" 
+                    class="form-control" 
+                    formControlName="departureDate"
+                    [min]="minDate"
+                    [class.is-invalid]="searchForm.get('departureDate')?.invalid && searchForm.get('departureDate')?.touched">
+                </div>
+                <div class="invalid-feedback" *ngIf="searchForm.get('departureDate')?.invalid && searchForm.get('departureDate')?.touched">
+                  <span *ngIf="searchForm.get('departureDate')?.errors?.['required']">Departure date is required</span>
+                  <span *ngIf="searchForm.get('departureDate')?.errors?.['departureDateInvalid']">Please select today or a future date</span>
+                </div>
+              </div>
+              
+              <div class="col-md-6 mb-3" *ngIf="isRoundTrip">
+                <label class="form-label">Return Date</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-calendar-fill text-jitney-orange"></i></span>
+                  <input 
+                    type="date" 
+                    class="form-control" 
+                    formControlName="returnDate"
+                    [min]="getReturnMin()"
+                    [class.is-invalid]="searchForm.get('returnDate')?.invalid && searchForm.get('returnDate')?.touched">
+                </div>
+                <div class="invalid-feedback" *ngIf="searchForm.get('returnDate')?.invalid && searchForm.get('returnDate')?.touched">
+                  <span *ngIf="searchForm.get('returnDate')?.errors?.['required']">Return date is required for round trip</span>
+                  <span *ngIf="searchForm.get('returnDate')?.errors?.['returnDatePast']">Please select today or a future date</span>
+                  <span *ngIf="searchForm.get('returnDate')?.errors?.['returnBeforeDeparture']">Return date must be the same as or after departure date</span>
+                </div>
+              </div>
+            </div>
+            
+
+            
+            <!-- Search Button -->
+            <button type="submit" class="btn btn-jitney-primary w-100" [disabled]="!searchForm.valid || isSearching">
+              <span *ngIf="isSearching" class="spinner-border spinner-border-sm me-2"></span>
+              <i class="bi bi-search me-2" *ngIf="!isSearching"></i>
+              {{ isSearching ? 'Searching...' : 'Search Buses' }}
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Search Results Section - Removed, will navigate to separate component -->
+<section class="search-results-section py-5" *ngIf="false">
+  <div class="container-jitney">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2>
+        <i class="bi bi-bus-front me-2 text-jitney-green"></i>
+        Available Buses
+        <span class="badge bg-jitney-orange ms-2">{{ searchResults.length }} found</span>
+      </h2>
+      <button class="btn btn-outline-secondary" (click)="clearResults()">
+        <i class="bi bi-arrow-left me-2"></i>New Search
+      </button>
+    </div>
+    
+    <div class="row" *ngIf="searchResults.length > 0; else noResults">
+      <div class="col-12" *ngFor="let trip of searchResults; let i = index">
+        <div class="bus-result-card jitney-card mb-4 fade-in-up" [style.animation-delay.s]="i * 0.1">
+          <div class="row align-items-center">
+            <!-- Bus Details -->
+            <div class="col-lg-8">
+              <div class="bus-info">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                  <div>
+                    <h5 class="mb-1 text-jitney-green">
+                      <i class="bi bi-geo-alt-fill me-2"></i>
+                      {{ trip.fromLoc }} → {{ trip.toLoc }}
+                    </h5>
+                    <div class="trip-type-badge">
+                      <span class="badge" [ngClass]="trip.tripType === 'oneway' ? 'bg-jitney-green' : 'bg-jitney-orange'">
+                        {{ trip.tripType === 'oneway' ? 'One Way' : 'Round Trip' }}
+                      </span>
+                      <span class="badge bg-light text-dark ms-2" *ngIf="trip.isLtp">Long Term Planning</span>
+                    </div>
+                  </div>
+                  <div class="trip-status">
+                    <span class="badge bg-success" *ngIf="trip.tripStatus === 'Planned'">Available</span>
+                    <span class="badge bg-warning" *ngIf="trip.tripStatus === 'InProgress'">In Progress</span>
+                    <span class="badge bg-danger" *ngIf="trip.tripStatus === 'Completed'">Completed</span>
+                  </div>
+                </div>
+                
+                <!-- Journey Details -->
+                <div class="row g-3 mb-3">
+                  <div class="col-md-3">
+                    <div class="journey-detail">
+                      <i class="bi bi-clock text-jitney-orange"></i>
+                      <div class="ms-2">
+                        <small class="text-muted">Departure</small>
+                        <div class="fw-bold">{{ trip.srcStartDate | date:'short' }}</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-3">
+                    <div class="journey-detail">
+                      <i class="bi bi-flag text-success"></i>
+                      <div class="ms-2">
+                        <small class="text-muted">Arrival</small>
+                        <div class="fw-bold">{{ trip.desEndDate | date:'short' }}</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-3">
+                    <div class="journey-detail">
+                      <i class="bi bi-people text-primary"></i>
+                      <div class="ms-2">
+                        <small class="text-muted">Seats</small>
+                        <div class="fw-bold">{{ getAvailableSeatsForTrip(trip.tripPlannerId) }}/{{ trip.noOfSeats }}</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-3">
+                    <div class="journey-detail">
+                      <i class="bi bi-telephone text-info"></i>
+                      <div class="ms-2">
+                        <small class="text-muted">Driver</small>
+                        <div class="fw-bold">{{ trip.driverPhoneNo }}</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Vehicle & Driver Info -->
+                <div class="vehicle-info" *ngIf="getVehicleForTrip(trip.tripPlannerId) as vehicle">
+                  <div class="row g-2">
+                    <div class="col-md-4">
+                      <small class="text-muted">Vehicle:</small>
+                      <div class="fw-semibold">{{ vehicle.vehicleName }} ({{ trip.vehicleCode }})</div>
+                    </div>
+                    <div class="col-md-4" *ngIf="getDriverForTrip(trip.tripPlannerId) as driver">
+                      <small class="text-muted">Driver:</small>
+                      <div class="fw-semibold">{{ driver.driverName }}</div>
+                    </div>
+                    <div class="col-md-4" *ngIf="trip.itemName">
+                      <small class="text-muted">Amenities:</small>
+                      <div class="fw-semibold">{{ trip.itemName }}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Pricing & Booking -->
+            <div class="col-lg-4 text-lg-end">
+              <div class="pricing-section">
+                <div class="price-display mb-3">
+                  <div class="current-price">
+                    <span class="currency">₹</span>
+                    <span class="amount">{{ trip.costPerSeat | number:'1.0-0' }}</span>
+                    <small class="per-seat">/seat</small>
+                  </div>
+                  <small class="text-muted">Total Trip Cost: ₹{{ trip.tripCost | number:'1.0-0' }}</small>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="d-grid gap-2">
+                  <button class="btn btn-jitney-primary" 
+                          [disabled]="getAvailableSeatsForTrip(trip.tripPlannerId) === 0">
+                    <i class="bi bi-ticket me-2"></i>
+                    {{ getAvailableSeatsForTrip(trip.tripPlannerId) === 0 ? 'Fully Booked' : 'Book Now' }}
+                  </button>
+                  <button class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-info-circle me-2"></i>
+                    View Details
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Round Trip Return Details -->
+          <div class="return-journey mt-4 pt-3 border-top" *ngIf="trip.tripType === 'roundtrip' && trip.rtSrcStartDate">
+            <h6 class="text-muted mb-2">
+              <i class="bi bi-arrow-return-left me-2"></i>Return Journey
+            </h6>
+            <div class="row g-3">
+              <div class="col-md-3">
+                <small class="text-muted">Return Departure</small>
+                <div class="fw-bold">{{ trip.rtSrcStartDate | date:'short' }}</div>
+              </div>
+              <div class="col-md-3">
+                <small class="text-muted">Return Arrival</small>
+                <div class="fw-bold">{{ trip.rtDesEndDate | date:'short' }}</div>
+              </div>
+              <div class="col-md-3">
+                <small class="text-muted">Route</small>
+                <div class="fw-bold">{{ trip.rtFromLoc }} → {{ trip.rtToLoc }}</div>
+              </div>
+              <div class="col-md-3">
+                <small class="text-muted">Route Code</small>
+                <div class="fw-bold">{{ trip.routeCode2 }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <ng-template #noResults>
+      <div class="no-results text-center py-5">
+        <i class="bi bi-search display-1 text-muted mb-3"></i>
+        <h4>No buses found</h4>
+        <p class="text-muted">We couldn't find any buses matching your search criteria. Please try different dates or locations.</p>
+        <button class="btn btn-jitney-primary" (click)="clearResults()">
+          <i class="bi bi-arrow-left me-2"></i>Try New Search
+        </button>
+      </div>
+    </ng-template>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section py-5">
+  <div class="container-jitney">
+    <div class="text-center mb-5">
+      <h2>Why Choose Jitney Bus?</h2>
+      <p class="lead">Experience the best in bus travel with our premium services</p>
+    </div>
+    
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6">
+        <div class="feature-card jitney-card text-center">
+          <div class="feature-icon">
+            <i class="bi bi-wifi"></i>
+          </div>
+          <h5>Free Wi-Fi</h5>
+          <p>Stay connected throughout your journey with complimentary high-speed internet</p>
+        </div>
+      </div>
+      
+      <div class="col-lg-3 col-md-6">
+        <div class="feature-card jitney-card text-center">
+          <div class="feature-icon">
+            <i class="bi bi-power"></i>
+          </div>
+          <h5>Power Outlets</h5>
+          <p>Keep your devices charged with individual power outlets at every seat</p>
+        </div>
+      </div>
+      
+      <div class="col-lg-3 col-md-6">
+        <div class="feature-card jitney-card text-center">
+          <div class="feature-icon">
+            <i class="bi bi-cup-hot-fill"></i>
+          </div>
+          <h5>Refreshments</h5>
+          <p>Enjoy complimentary snacks and beverages on longer routes</p>
+        </div>
+      </div>
+      
+      <div class="col-lg-3 col-md-6">
+        <div class="feature-card jitney-card text-center">
+          <div class="feature-icon">
+            <i class="bi bi-geo-alt-fill"></i>
+          </div>
+          <h5>Live Tracking</h5>
+          <p>Track your bus in real-time and get accurate arrival updates</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Popular Routes -->
+<section class="popular-routes py-5 bg-light">
+  <div class="container-jitney">
+    <div class="text-center mb-5">
+      <h2>Popular Routes</h2>
+      <p class="lead">Discover our most traveled destinations</p>
+    </div>
+    
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6" *ngFor="let route of popularRoutes">
+        <div class="route-card jitney-card">
+          <div class="route-header">
+            <div class="route-cities">
+              <span class="from-city">{{ route.from }}</span>
+              <i class="bi bi-arrow-right mx-2"></i>
+              <span class="to-city">{{ route.to }}</span>
+            </div>
+            <div class="route-price">
+              <span class="price">${{ route.price }}</span>
+              <small>starting from</small>
+            </div>
+          </div>
+          <div class="route-info">
+            <div class="info-item">
+              <i class="bi bi-clock-fill"></i>
+              <span>{{ route.duration }}</span>
+            </div>
+            <div class="info-item">
+              <i class="bi bi-bus-front-fill"></i>
+              <span>{{ route.frequency }} daily</span>
+            </div>
+          </div>
+          <button class="btn btn-jitney-outline w-100 mt-3" (click)="bookRoute(route)">
+            Book Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,260 @@
+<!-- Search Header -->
+<section class="search-header">
+  <div class="container-jitney">
+    <div class="search-summary jitney-card">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <div class="trip-info">
+            <h3>
+              <i class="bi bi-geo-alt-fill text-jitney-green me-2"></i>
+              {{ searchParams?.fromLocation | titlecase }} 
+              <i class="bi bi-arrow-right mx-3 text-jitney-orange"></i>
+              {{ searchParams?.toLocation | titlecase }}
+            </h3>
+            <div class="trip-details">
+              <span class="detail-item">
+                <i class="bi bi-calendar-fill me-1"></i>
+                {{ searchParams?.departureDate | date:'mediumDate' }}
+              </span>
+              <span class="detail-item" *ngIf="searchParams?.returnDate">
+                <i class="bi bi-calendar-check-fill me-1"></i>
+                Return: {{ searchParams?.returnDate | date:'mediumDate' }}
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 text-end">
+          <button class="btn btn-jitney-outline" (click)="modifySearch()">
+            <i class="bi bi-pencil-fill me-2"></i>
+            Modify Search
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Search Results -->
+<section class="search-results py-4">
+  <div class="container-jitney">
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="text-center py-5">
+      <div class="spinner-jitney"></div>
+      <p class="mt-3">Searching for available buses...</p>
+    </div>
+
+    <!-- Results Found -->
+    <div *ngIf="!isLoading && searchResults.length > 0">
+      <!-- Filters -->
+      <div class="row">
+        <div class="col-lg-3 mb-4">
+          <div class="filters-card jitney-card">
+            <h5 class="filter-title">
+              <i class="bi bi-funnel-fill me-2"></i>
+              Filter Results
+            </h5>
+            
+
+            
+            <!-- Departure Time -->
+            <div class="filter-section">
+              <h6>Departure Time</h6>
+              <div class="time-filters">
+                <label class="filter-checkbox">
+                  <input type="checkbox" [(ngModel)]="timeFilters.morning" (change)="applyFilters()">
+                  <span class="checkmark"></span>
+                  Morning (6AM - 12PM)
+                </label>
+                <label class="filter-checkbox">
+                  <input type="checkbox" [(ngModel)]="timeFilters.afternoon" (change)="applyFilters()">
+                  <span class="checkmark"></span>
+                  Afternoon (12PM - 6PM)
+                </label>
+                <label class="filter-checkbox">
+                  <input type="checkbox" [(ngModel)]="timeFilters.evening" (change)="applyFilters()">
+                  <span class="checkmark"></span>
+                  Evening (6PM - 11PM)
+                </label>
+              </div>
+            </div>
+            
+            <!-- Vehicle Type -->
+            <div class="filter-section">
+              <h6>Vehicle Type</h6>
+              <div class="ac-type-filters">
+                <div class="ac-filters mb-2">
+                  <label class="filter-checkbox">
+                    <input type="checkbox" [(ngModel)]="acFilters.ac" (change)="applyFilters()">
+                    <span class="checkmark"></span>
+                    A/C
+                  </label>
+                  <label class="filter-checkbox">
+                    <input type="checkbox" [(ngModel)]="acFilters.nonac" (change)="applyFilters()">
+                    <span class="checkmark"></span>
+                    Non A/C
+                  </label>
+                </div>
+                <div class="type-filters">
+                  <label class="filter-checkbox">
+                    <input type="checkbox" [(ngModel)]="typeFilters.seater" (change)="applyFilters()">
+                    <span class="checkmark"></span>
+                    Seater
+                  </label>
+                  <label class="filter-checkbox">
+                    <input type="checkbox" [(ngModel)]="typeFilters.semi" (change)="applyFilters()">
+                    <span class="checkmark"></span>
+                    Semi Sleeper
+                  </label>
+                  <label class="filter-checkbox">
+                    <input type="checkbox" [(ngModel)]="typeFilters.sleeper" (change)="applyFilters()">
+                    <span class="checkmark"></span>
+                    Sleeper
+                  </label>
+                </div>
+              </div>
+            </div> 
+          </div>
+        </div>
+        
+        <!-- Results List -->
+        <div class="col-lg-9">
+          <div class="results-header mb-4">
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="d-flex align-items-center gap-3">
+                <h4 class="mb-0">{{ filteredResults.length }} buses found</h4>
+                <div class="filters-summary" *ngIf="getActiveFiltersCount() > 0">
+                  <span class="filter-count">{{ getActiveFiltersCount() }} active</span>
+                  <button class="btn btn-outline-secondary btn-sm ms-2" (click)="clearFilters()">Clear filters</button>
+                </div>
+              </div>
+
+              <select class="form-select w-auto" [(ngModel)]="sortBy" (change)="sortResults()">
+                <option value="price">Sort by Price</option>
+                <option value="departure">Sort by Departure</option>
+                <option value="duration">Sort by Duration</option>
+                <option value="rating">Sort by Rating</option>
+              </select>
+            </div>
+          </div>
+          
+          <!-- Bus Results -->
+          <div class="bus-result jitney-card mb-3" *ngFor="let bus of filteredResults">
+            <div class="row align-items-center">
+              <!-- Bus Info -->
+              <div class="col-lg-6">
+                <div class="bus-info">
+                  <div class="bus-header">
+                    <h5 class="bus-name">
+                      {{ getVehicleTypeName(bus) }}
+                      <span class="vehicle-type badge ms-2" *ngIf="getVehicleTypeKey(bus)">
+                        {{ formatVehicleKey(getVehicleTypeKey(bus)) }}
+                      </span> 
+                    </h5>
+                    <div class="bus-type">
+                      <span class="badge badge-jitney-primary">
+                        {{ bus.tripType | titlecase }}
+                      </span>
+                    </div>
+                  </div>
+                  
+                  <div class="time-info">
+                    <div class="departure-info">
+                      <strong>{{ bus.srcStartDate | date:'shortTime' }}</strong>
+                      <small>{{ bus.fromLoc | titlecase }}</small>
+                    </div>
+                    <div class="duration">
+                      <i class="bi bi-clock-fill"></i>
+                      <span>{{ getDuration(bus.srcStartDate, bus.desEndDate) }}</span>
+                    </div>
+                    <div class="arrival-info">
+                      <strong>{{ bus.desEndDate | date:'shortTime' }}</strong>
+                      <small>{{ bus.toLoc | titlecase }}</small>
+                    </div>
+                  </div>
+                  
+                  <div class="bus-features">
+                    <span class="feature">
+                      <i class="bi bi-person-fill"></i>
+                      {{ bus.noOfSeats }} Seats
+                    </span>
+                    <span class="feature" *ngIf="bus.driverPhoneNo">
+                      <i class="bi bi-telephone-fill"></i>
+                      {{ bus.driverPhoneNo }}
+                    </span>
+                  </div>
+
+                  <!-- Amenities (default + derived from bus.features) -->
+                  <div class="amenities-list mt-3" *ngIf="getAmenities(bus)?.length">
+                    <div class="amenity-chip" *ngFor="let amen of getAmenities(bus)" [title]="amen.tooltip || amen.label">
+                      <i [class]="amen.icon"></i>
+                      <span class="amen-label">{{ amen.label }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Price & Booking -->
+              <div class="col-lg-3">
+                <div class="price-info">
+                  <div class="trip-details mb-2">
+                    <div *ngIf="bus.tripStatus" class="status-badge">
+                      <span class="badge" [class]="getStatusBadgeClass(bus.tripStatus)">
+                        {{ bus.tripStatus | titlecase }}
+                      </span>
+                    </div>
+                  </div>
+                  <div class="price">
+                    <span class="current-price" *ngIf="bus.costPerSeat">${{ bus.costPerSeat | number:'1.2-2' }}</span>
+                  </div>
+                  <small class="seats-left">{{ bus.noOfSeats }} total seats</small>
+                </div>
+              </div>
+              
+              <!-- Action -->
+              <div class="col-lg-3">
+                <div class="booking-actions">
+                  <button class="btn btn-jitney-primary w-100 mb-2" 
+                          [disabled]="bus.tripStatus === 'cancelled'"
+                          (click)="selectBus(bus)">
+                    {{ bus.tripStatus === 'cancelled' ? 'Cancelled' : 'Select Trip' }}
+                  </button>
+                  <button class="btn btn-outline-secondary w-100 btn-sm" 
+                          (click)="viewBusDetails(bus)">
+                    View Details
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="bus-debug mt-2" *ngIf="expandedBusId === bus.tripPlannerId">
+              <small class="text-muted">Vehicle key: <code>{{ getVehicleTypeKey(bus) }}</code></small>
+              <div class="mt-1"><small class="text-muted">Vehicle attributes: {{ getVehicleAttributes(bus) | json }}</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- No Results -->
+    <div *ngIf="!isLoading && searchResults.length === 0" class="no-results text-center py-5">
+      <div class="no-results-icon">
+        <i class="bi bi-bus-front"></i>
+      </div>
+      <h3>No buses found</h3>
+      <p class="lead">
+        Sorry, we couldn't find any buses for your selected route and date.
+      </p>
+      <div class="suggestions">
+        <h5>Try these suggestions:</h5>
+        <ul>
+          <li>Check if the route is available</li>
+          <li>Try different dates</li>
+          <li>Consider nearby departure/arrival points</li>
+        </ul>
+      </div>
+      <button class="btn btn-jitney-primary mt-3" (click)="modifySearch()">
+        <i class="bi bi-arrow-left me-2"></i>
+        Back to Search
+      </button>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,64 @@
+<header class="jitney-header">
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid px-3">
+      <!-- Logo -->
+      <a class="navbar-brand" routerLink="/home">
+        <div class="logo-container">
+          <i class="bi bi-bus-front-fill logo-icon"></i>
+          <span class="logo-text">Jitney</span>
+          <span class="logo-subtitle">bus</span>
+        </div>
+      </a>
+
+      <!-- Mobile menu toggle -->
+      <button 
+        class="navbar-toggler" 
+        type="button" 
+        data-bs-toggle="collapse" 
+        data-bs-target="#navbarNav"
+        [class.collapsed]="!isMenuOpen"
+        (click)="toggleMenu()"
+        aria-controls="navbarNav" 
+        aria-expanded="false" 
+        aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Navigation links -->
+      <div class="collapse navbar-collapse" id="navbarNav" [class.show]="isMenuOpen">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/home" routerLinkActive="active" (click)="closeMenu()">
+              <i class="bi bi-house-fill me-1"></i>Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/booking" routerLinkActive="active" (click)="closeMenu()">
+              <i class="bi bi-ticket-perforated-fill me-1"></i>Book Now
+            </a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <i class="bi bi-list-ul me-1"></i>Services
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#"><i class="bi bi-geo-alt-fill me-2"></i>Route Map</a></li>
+              <li><a class="dropdown-item" href="#"><i class="bi bi-clock-fill me-2"></i>Schedule</a></li>
+              <li><a class="dropdown-item" href="#"><i class="bi bi-currency-dollar me-2"></i>Fares</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">
+              <i class="bi bi-headset me-1"></i>Support
+            </a>
+          </li>
+          <li class="nav-item">
+            <button class="btn btn-jitney-primary ms-2">
+              <i class="bi bi-person-fill me-1"></i>Login
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,540 @@
+// Search Header
+.search-header {
+  background: var(--jitney-gray-light);
+  padding: 2rem 0;
+  
+  .search-summary {
+    padding: 1.5rem 2rem;
+    
+    .trip-info {
+      h3 {
+        margin-bottom: 1rem;
+        color: var(--jitney-gray-dark);
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      
+      .trip-details {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        
+        .detail-item {
+          display: flex;
+          align-items: center;
+          color: var(--jitney-gray);
+          font-weight: 500;
+          
+          i {
+            color: var(--jitney-green);
+            margin-right: 0.5rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Filters Card
+.filters-card {
+  padding: 1.5rem;
+  position: sticky;
+  top: 100px;
+  
+  .filter-title {
+    color: var(--jitney-green-dark);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--jitney-gray-light);
+    
+    i {
+      color: var(--jitney-orange);
+    }
+  }
+  
+  .filter-section {
+    margin-bottom: 2rem;
+    
+    h6 {
+      color: var(--jitney-gray-dark);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    
+    .price-range {
+      .form-range {
+        &::-webkit-slider-thumb {
+          background: var(--jitney-green);
+        }
+        
+        &::-moz-range-thumb {
+          background: var(--jitney-green);
+          border: none;
+        }
+      }
+      
+      .range-labels {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 0.5rem;
+        font-size: 0.875rem;
+        color: var(--jitney-gray);
+        
+        span:nth-child(2) {
+          color: var(--jitney-green);
+          font-weight: 600;
+        }
+      }
+    }
+    
+    .filter-checkbox {
+      display: block;
+      position: relative;
+      padding-left: 2rem;
+      margin-bottom: 0.75rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--jitney-gray-dark);
+      
+      input {
+        position: absolute;
+        opacity: 0;
+        cursor: pointer;
+        height: 0;
+        width: 0;
+        
+        &:checked ~ .checkmark {
+          background-color: var(--jitney-green);
+          
+          &:after {
+            display: block;
+          }
+        }
+      }
+      
+      .checkmark {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 18px;
+        width: 18px;
+        background-color: #eee;
+        border-radius: 3px;
+        transition: all 0.3s ease;
+        
+        &:after {
+          content: "";
+          position: absolute;
+          display: none;
+          left: 6px;
+          top: 3px;
+          width: 5px;
+          height: 8px;
+          border: solid white;
+          border-width: 0 3px 3px 0;
+          transform: rotate(45deg);
+        }
+      }
+      
+      &:hover input ~ .checkmark {
+        background-color: #ccc;
+      }
+    }
+  }
+}
+
+// Results Header
+.results-header {
+  h4 {
+    color: var(--jitney-green-dark);
+    margin: 0;
+  }
+  
+  .form-select {
+    max-width: 200px;
+    border-color: var(--jitney-green);
+    
+    &:focus {
+      border-color: var(--jitney-green);
+      box-shadow: 0 0 0 0.25rem rgba(46, 204, 64, 0.25);
+    }
+  }
+}
+
+// Bus Result Cards
+.bus-result {
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  border-left: 4px solid transparent;
+  
+  &:hover {
+    border-left-color: var(--jitney-green);
+    transform: translateX(5px);
+    box-shadow: 0 8px 25px var(--jitney-shadow-dark);
+  }
+  
+  .bus-info {
+    .bus-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      
+      .bus-name {
+        color: var(--jitney-green-dark);
+        margin: 0;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      
+      .vehicle-type {
+        background: rgba(46, 204, 64, 0.10); /* subtle pale green */
+        color: var(--jitney-green-dark);
+        border: 1px solid rgba(46, 204, 64, 0.18);
+        font-weight: 600;
+        font-size: 0.85rem;
+        padding: 0.28rem 0.6rem;
+        border-radius: 14px;
+        display: inline-block;
+        box-shadow: 0 1px 0 rgba(0,0,0,0.02);
+      }
+
+      .bus-type {
+        .badge {
+          padding: 0.5rem 0.75rem;
+          font-size: 0.75rem;
+          font-weight: 500;
+          border-radius: 15px;
+          
+          &.badge-standard {
+            background: var(--jitney-gray);
+            color: white;
+          }
+          
+          &.badge-premium {
+            background: var(--jitney-orange);
+            color: white;
+          }
+          
+          &.badge-luxury {
+            background: var(--jitney-green);
+            color: white;
+          }
+        }
+      }
+    }
+    
+    .time-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      padding: 1rem;
+      background: var(--jitney-gray-light);
+      border-radius: 10px;
+      
+      .departure-info,
+      .arrival-info {
+        text-align: center;
+        
+        strong {
+          display: block;
+          font-size: 1.1rem;
+          color: var(--jitney-green-dark);
+        }
+        
+        small {
+          color: var(--jitney-gray);
+          font-size: 0.8rem;
+        }
+      }
+      
+      .duration {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: var(--jitney-orange);
+        
+        i {
+          font-size: 1.2rem;
+          margin-bottom: 0.25rem;
+        }
+        
+        span {
+          font-size: 0.9rem;
+          font-weight: 500;
+        }
+      }
+    }
+    
+    .bus-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      
+      .feature {
+        display: flex;
+        align-items: center;
+        background: rgba(46, 204, 64, 0.1);
+        color: var(--jitney-green-dark);
+        padding: 0.25rem 0.5rem;
+        border-radius: 12px;
+        font-size: 0.8rem;
+        
+        i {
+          margin-right: 0.25rem;
+          font-size: 0.9rem;
+        }
+      }
+    }
+
+    /* Amenities chips */
+    .amenities-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+
+      .amenity-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: #f5faf6;
+        color: var(--jitney-green-dark);
+        padding: 0.45rem 0.6rem;
+        border-radius: 14px;
+        font-size: 0.85rem;
+        border: 1px solid rgba(34,139,34,0.06);
+        transition: all 0.15s ease;
+        cursor: default;
+        white-space: nowrap;
+
+        i {
+          font-size: 1rem;
+          color: var(--jitney-green);
+        }
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 6px 18px rgba(50, 160, 80, 0.08);
+        }
+
+        .amen-label {
+          display: inline-block;
+        }
+      }
+    }
+
+    // responsive: shorten labels on small screens
+    @media (max-width: 576px) {
+      .amenities-list .amenity-chip {
+        padding: 0.35rem 0.45rem;
+        font-size: 0.72rem;
+
+        .amen-label {
+          display: none; /* show icon only on very small screens */
+        }
+      }
+    }
+  }
+  
+  .price-info {
+    text-align: center;
+    
+    .rating {
+      .rating-score {
+        display: inline-block;
+        background: var(--jitney-green);
+        color: white;
+        padding: 0.25rem 0.5rem;
+        border-radius: 5px;
+        font-weight: 600;
+        margin-right: 0.5rem;
+      }
+      
+      .stars {
+        color: var(--jitney-orange);
+        margin-bottom: 0.25rem;
+        
+        i {
+          font-size: 0.9rem;
+        }
+      }
+      
+      small {
+        color: var(--jitney-gray);
+        font-size: 0.75rem;
+      }
+    }
+    
+    .price {
+      margin: 1rem 0;
+      
+      .current-price {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--jitney-green-dark);
+        display: block;
+      }
+      
+      .original-price {
+        text-decoration: line-through;
+        color: var(--jitney-gray);
+        font-size: 1rem;
+      }
+    }
+    
+    .seats-left {
+      color: var(--jitney-orange);
+      font-weight: 500;
+      display: block;
+    }
+  }
+  
+  .booking-actions {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+  }
+}
+
+// No Results
+.no-results {
+  .no-results-icon {
+    font-size: 4rem;
+    color: var(--jitney-gray);
+    margin-bottom: 1.5rem;
+    
+    i {
+      display: block;
+    }
+  }
+  
+  h3 {
+    color: var(--jitney-gray-dark);
+    margin-bottom: 1rem;
+  }
+  
+  .suggestions {
+    margin: 2rem 0;
+    
+    h5 {
+      color: var(--jitney-green-dark);
+      margin-bottom: 1rem;
+    }
+    
+    ul {
+      text-align: left;
+      display: inline-block;
+      color: var(--jitney-gray);
+      
+      li {
+        margin-bottom: 0.5rem;
+      }
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 992px) {
+  .filters-card {
+    position: static;
+    margin-bottom: 2rem;
+  }
+  
+  .search-header {
+    .search-summary {
+      .trip-info {
+        text-align: center;
+        margin-bottom: 1rem;
+        
+        h3 {
+          justify-content: center;
+          font-size: 1.5rem;
+        }
+        
+        .trip-details {
+          justify-content: center;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .search-header {
+    padding: 1rem 0;
+    
+    .search-summary {
+      padding: 1rem;
+      
+      .trip-info {
+        h3 {
+          font-size: 1.25rem;
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+        
+        .trip-details {
+          flex-direction: column;
+          gap: 0.5rem;
+          align-items: center;
+        }
+      }
+    }
+  }
+  
+  .bus-result {
+    .bus-info {
+      .time-info {
+        flex-direction: column;
+        gap: 1rem;
+        
+        .duration {
+          order: -1;
+        }
+      }
+    }
+    
+    .price-info {
+      margin: 1rem 0;
+    }
+    
+    .booking-actions {
+      margin-top: 1rem;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .filters-card {
+    .filter-section {
+      .filter-checkbox {
+        font-size: 0.85rem;
+      }
+    }
+  }
+  
+  .bus-result {
+    padding: 1rem;
+    
+    .bus-info {
+      .bus-features {
+        .feature {
+          font-size: 0.75rem;
+          padding: 0.2rem 0.4rem;
+        }
+      }
+    }
+  }
+}
+
+// Loading animation
+.spinner-jitney {
+  margin: 0 auto;
+}
